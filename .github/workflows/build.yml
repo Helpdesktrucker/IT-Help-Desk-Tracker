@@ -35,6 +35,13 @@ jobs:
         with:
           packages: 'platform-tools'
 
+     - name: Fix Buildozer SDK Manager
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK/cmdline-tools" "$SDK/tools/bin"
+          cp -r "$ANDROID_SDK_ROOT/cmdline-tools/22.0" "$SDK/cmdline-tools/latest"
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+
           
       - name: Install Android SDK Packages
         run: |
