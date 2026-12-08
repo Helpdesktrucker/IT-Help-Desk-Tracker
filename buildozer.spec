@@ -8,15 +8,15 @@ source.dir = .
 source.include_exts = py,json,png,jpg,kv
 
 version = 1.0
-p4a.branch = master
+p4a.branch = develop
 requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 0
 
-android.api = 35
+android.api = 36
 android.minapi = 24
-android.ndk = 28c
+android.ndk = 29c
 android.skip_update = False
 android.accept_sdk_license = True
 
