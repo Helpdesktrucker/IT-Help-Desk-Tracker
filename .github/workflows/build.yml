@@ -1,7 +1,9 @@
+
 name: Build Android APK
 
 on:
   workflow_dispatch:
+
   push:
     branches:
       - main
@@ -37,20 +39,17 @@ jobs:
 
       - name: Install Android SDK Packages
         run: |
-          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_ROOT"
+          SDK_ROOT="$ANDROID_HOME"
           yes | sdkmanager --sdk_root="$SDK_ROOT" --licenses
-          sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
-          ls -la "$SDK_ROOT/build-tools/35.0.0"
+          sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0"
 
-    - name: Connect Android SDK
+      - name: Connect Android SDK
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          rm -rf "$SDK_ROOT"
-          ln -s "$ANDROID_HOME" "$SDK_ROOT"
+          mkdir -p "$HOME/.buildozer/android/platform"
+          ln -sfn "$ANDROID_HOME" "$SDK_ROOT"
           mkdir -p "$ANDROID_HOME/tools/bin"
           ln -sf "$ANDROID_HOME/cmdline-tools/22.0/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager"
-          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
 
       - name: Install Buildozer
         run: |
@@ -58,8 +57,7 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build APK
-        run: |
-          buildozer -v android debug
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
