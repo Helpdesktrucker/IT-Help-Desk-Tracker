@@ -18,7 +18,7 @@ fullscreen = 0
 
 android.api = 36
 android.minapi = 24
-android.ndk = 29c
+android.ndk = 28c
 android.skip_update = False
 android.accept_sdk_license = True
 
