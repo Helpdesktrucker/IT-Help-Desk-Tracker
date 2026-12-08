@@ -2,7 +2,7 @@
 
 android.api = 35
 android.minapi = 23
-android.skip_update = True
+android.skip_update = False
 
 title = IT Help Desk Ticket Tracker
 
