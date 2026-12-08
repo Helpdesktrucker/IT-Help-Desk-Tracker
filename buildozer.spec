@@ -1,3 +1,5 @@
+[app]
+
 title = IT Help Desk Ticket Tracker
 
 package.name = helpdesktracker
@@ -15,3 +17,9 @@ requirements = python3,kivy
 orientation = portrait
 
 fullscreen = 0
+
+[buildozer]
+
+log_level = 2
+
+warn_on_root = 1
