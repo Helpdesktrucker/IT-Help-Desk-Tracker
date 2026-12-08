@@ -37,6 +37,35 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
+     - name: Install Stable Android SDK Packages
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+
+          mkdir -p "$SDK/cmdline-tools"
+
+          curl -fsSL \
+            https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
+            -o /tmp/android-tools.zip
+
+          unzip -q /tmp/android-tools.zip -d "$SDK/cmdline-tools"
+
+          mv "$SDK/cmdline-tools/cmdline-tools" \
+             "$SDK/cmdline-tools/latest"
+
+          mkdir -p "$SDK/tools/bin"
+
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+             "$SDK/tools/bin/sdkmanager"
+
+          yes | "$SDK/tools/bin/sdkmanager" \
+            --sdk_root="$SDK" --licenses
+
+          "$SDK/tools/bin/sdkmanager" \
+            --sdk_root="$SDK" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
       - name: Build APK
         run: |
           buildozer -v android debug
@@ -48,5 +77,3 @@ jobs:
           path: bin/*.apk
           if-no-files-found: error
 
-          - name: Install Stable Android SDK Packages
-        run: |
