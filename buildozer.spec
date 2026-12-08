@@ -1,5 +1,8 @@
 [app]
 
+android.api = 35
+android.minapi = 23
+
 title = IT Help Desk Ticket Tracker
 
 package.name = helpdesktracker
