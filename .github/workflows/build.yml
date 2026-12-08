@@ -34,9 +34,23 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer cython
 
-           - name: Install Android SDK Build Tools
+        
+      - name: Install Android SDK Build Tools
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
+
+          mkdir -p "$SDK/tools/bin"
+          mkdir -p "$SDK/cmdline-tools/latest"
+
+          cp -r "$ANDROID_HOME/cmdline-tools/latest/." "$SDK/cmdline-tools/latest/"
+
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+          test -f "$SDK/tools/bin/sdkmanager"
+          test -f "$SDK/build-tools/35.0.0/aidl"
+
 
 
 
