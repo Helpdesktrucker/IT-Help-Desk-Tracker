@@ -51,8 +51,9 @@ jobs:
           test -f "$SDK/tools/bin/sdkmanager"
           test -f "$SDK/build-tools/35.0.0/aidl"
 
-
-
+          - name: Clean previous Android build
+        run: |
+          buildozer android clean
 
       - name: Build APK
         run: |
