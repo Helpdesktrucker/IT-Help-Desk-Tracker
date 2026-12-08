@@ -31,17 +31,12 @@ jobs:
             libffi-dev libssl-dev \
             cmake
 
-      - name: Install Android SDK Packages
-        run: |
-          mkdir -p "$HOME/.buildozer/android/platform"
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+   - name: Setup Android SDK
+  uses: android-actions/setup-android@v3
 
-      - name: Install Buildozer
-        run: |
-          python -m pip install --upgrade pip
-          pip install buildozer cython==0.29.36
-
+- name: Install Stable Android SDK Packages
+  run: |
+  
       - name: Build APK
         run: |
           buildozer -v android debug
