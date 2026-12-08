@@ -16,7 +16,7 @@ fullscreen = 0
 android.api = 35
 android.minapi = 24
 android.ndk = 28c
-android.skip_update = True
+android.skip_update = False
 android.accept_sdk_license = True
 
 [buildozer]
