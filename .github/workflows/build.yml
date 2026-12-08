@@ -47,3 +47,6 @@ jobs:
           name: IT-Help-Desk-Android-APK
           path: bin/*.apk
           if-no-files-found: error
+
+          - name: Install Stable Android SDK Packages
+        run: |
