@@ -9,6 +9,8 @@ source.include_exts = py,json,png,jpg,kv
 
 version = 1.0
 p4a.branch = develop
+p4a.url = https://github.com/kivy/python-for-android.git
+
 requirements = python3,kivy
 
 orientation = portrait
