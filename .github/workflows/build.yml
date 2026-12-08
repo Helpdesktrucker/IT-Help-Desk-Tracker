@@ -43,10 +43,14 @@ jobs:
           sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
           ls -la "$SDK_ROOT/build-tools/35.0.0"
 
-      - name: Connect Android SDK
+    - name: Connect Android SDK
         run: |
-          rm -rf "$HOME/.buildozer/android/platform/android-sdk"
-          ln -s "$ANDROID_HOME" "$HOME/.buildozer/android/platform/android-sdk"
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          rm -rf "$SDK_ROOT"
+          ln -s "$ANDROID_HOME" "$SDK_ROOT"
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sf "$ANDROID_HOME/cmdline-tools/22.0/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager"
+          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
 
       - name: Install Buildozer
         run: |
