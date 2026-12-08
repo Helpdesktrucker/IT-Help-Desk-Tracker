@@ -45,11 +45,10 @@ jobs:
           mkdir -p "$HOME/.buildozer/android/platform"
           ln -s "$ANDROID_HOME" "$HOME/.buildozer/android/platform/android-sdk"
 
-      - name: Configure Android SDK
+            - name: Configure Android SDK
         run: |
           mkdir -p "$HOME/.buildozer/android/platform/android-sdk/tools/bin"
           ln -sf "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager"
-          chmod +x "$HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager"
 
       - name: Install Buildozer
         run: |
